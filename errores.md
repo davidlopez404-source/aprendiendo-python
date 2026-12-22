@@ -52,3 +52,33 @@ Cómo lo arreglé: llamé la función con todos sus argumentos: clasificar_clien
 Mensaje: ValueError: math domain error
 Causa: (predicción, ejercicio 8 de la semana 3) math.sqrt solo acepta números de 0 en adelante; con math.sqrt(-4) Python no da 2i, lanza este error. El except amplio lo escondería y mostraría "Error: ingrese solo números"
 Cómo lo arreglé: validé primero en el if (dias_entrega < 1) para que la raíz solo se calcule con datos válidos
+
+## Error 12
+Mensaje: (escondido) salía "Error de digitación" con un número válido como 12000. Sin el try/except, Python muestra NameError: name 'cantidado_ventas' is not defined
+Causa: (semana 4, Refuerzo A cierre de caja) error de escritura en el nombre de una variable dentro del try. El except solo atrapa CUALQUIER error, también los míos, y lo disfrazó de error de digitación
+Cómo lo arreglé: quité el try/except para ver el error real y corregí el nombre a cantidad_ventas
+
+## Error 13
+Mensaje: NameError: name 'promedio' is not defined
+Causa: (semana 4, Refuerzo B encuesta) el último print quedó sin sangría, fuera del else. Se ejecutaba siempre, también cuando no hubo válidas y promedio nunca se creó. La causa era la sangría, no el nombre
+Cómo lo arreglé: le puse sangría al print para que quedara dentro del else, junto a la línea que crea promedio
+
+## Error 14
+Mensaje: NameError: name 'cantidad_cajas' is not defined. Did you mean: 'cantidad_bajos'?
+Causa: (semana 4, integrador 2 alerta de inventario) la línea total_cajas = total_cajas + cantidad_cajas quedó al nivel del if/elif de las cajas, fuera de sus ramas. Con el primer producto (35, Normal) no entró a ninguna rama, cantidad_cajas nunca se creó y Python no pudo sumarla. Mismo tipo de causa que los errores 8 y 13: la sangría
+Cómo lo arreglé: metí la suma dentro de cada rama, donde cantidad_cajas ya tiene valor
+
+## Error 15
+Mensaje: SyntaxError: unindent does not match any outer indentation level
+Causa: (semana 4, integrador 2 alerta de inventario) al agregar las líneas de las cajas, unas sangrías quedaron desalineadas: una línea volvió hacia la izquierda a una posición (ej. 6 espacios) que no coincide con ningún bloque abierto (0, 4, 8...)
+Cómo lo arreglé: alineé las líneas para que cada una quedara exactamente en la sangría de su bloque
+
+## Error 16
+Mensaje: NameError: name 'resultado_score' is not defined (al digitar 'abc' como primer puntaje)
+Causa: (semana 4, integrador 3 encuesta NPS) el except mostraba 'Dato no numérico' pero no tenía continue, así que el programa seguía hacia el if del rango. Como int('abc') falló, resultado_score nunca recibió valor. Con datos válidos antes, el error no salía: la variable se quedaba con el número anterior (un 9) y lo contaba otra vez como promotor, callado
+Cómo lo arreglé: corrí el programa solo con letras para ver el error, y puse continue al final del except para volver al inicio del while
+
+## Error 17
+Mensaje: (sin mensaje de Python) con -10, hola, 300, fin la venta menor salía -10, aunque la única venta válida era 300
+Causa: (semana 4, reto analizador de ventas) los if de la mayor y la menor estaban después del try/except. Al escribir 'hola', float() falló y venta_unica conservó el -10 anterior, que entró a la comparación. Misma causa que el Error 16
+Cómo lo arreglé: moví los dos if dentro del else, donde solo llegan las ventas válidas
